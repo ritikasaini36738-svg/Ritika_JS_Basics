@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Quiz</title>
+</head>
+<body>
+
+<h2>Simple Quiz Program</h2>
+
+<button onclick="startQuiz()">Start Quiz</button>
+
+<script>
+function startQuiz() {
+    let score = 0;
+
+    let q1 = prompt("1. What is 2 + 2?");
+    if (q1 == "4") score++;
+
+    let q2 = prompt("2. What is the capital of India?");
+    if (q2.toLowerCase() == "new delhi") score++;
+
+    let q3 = prompt("3. Which language is used for web pages?\nHTML / Python / Java");
+    if (q3.toLowerCase() == "html") score++;
+
+    alert("Your Score: " + score + " out of 3");
+}
+</script>
+
+</body>
+</html>

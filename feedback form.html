@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+</head>
+<body>
+
+<h2>Feedback Form</h2>
+
+<form onsubmit="submitFeedback(); return false;">
+
+    Name:<br>
+    <input type="text" id="name" required><br><br>
+
+    Email:<br>
+    <input type="email" id="email" required><br><br>
+
+    Feedback:<br>
+    <textarea id="feedback" rows="4" cols="30" required></textarea><br><br>
+
+    <input type="submit" value="Submit">
+
+</form>
+
+<script>
+function submitFeedback() {
+    let name = document.getElementById("name").value;
+
+    alert("Thank you, " + name + "! Your feedback has been submitted.");
+}
+</script>
+
+</body>
+</html>
