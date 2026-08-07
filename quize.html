@@ -1,26 +1,101 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Simple Quiz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Quiz Program</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 400px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #007BFF;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
 
-<h2>Simple Quiz Program</h2>
+<div class="container">
+    <h2>Simple Quiz Program</h2>
 
-<button onclick="startQuiz()">Start Quiz</button>
+    <p>Click the button below to start the quiz.</p>
+
+    <button onclick="startQuiz()">Start Quiz</button>
+
+    <div id="result"></div>
+</div>
 
 <script>
 function startQuiz() {
     let score = 0;
 
     let q1 = prompt("1. What is 2 + 2?");
-    if (q1 == "4") score++;
+    if (q1 !== null && q1.trim() === "4") {
+        score++;
+    }
 
     let q2 = prompt("2. What is the capital of India?");
-    if (q2.toLowerCase() == "new delhi") score++;
+    if (q2 !== null && q2.trim().toLowerCase() === "new delhi") {
+        score++;
+    }
 
     let q3 = prompt("3. Which language is used for web pages?\nHTML / Python / Java");
-    if (q3.toLowerCase() == "html") score++;
+    if (q3 !== null && q3.trim().toLowerCase() === "html") {
+        score++;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " out of 3";
 
     alert("Your Score: " + score + " out of 3");
 }
